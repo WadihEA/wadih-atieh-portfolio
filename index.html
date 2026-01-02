@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wadih El Atie | Back-End Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Wadih El Atie, Back-End Developer with experience in banking and fintech, API migration, and backend systems using .NET and web technologies." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --card: #020617;
+      --card-border: #1f2937;
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.1);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-strong: #f9fafb;
+      --chip-bg: #020617;
+      --chip-border: #1f2937;
+      --nav-bg: rgba(2,6,23,0.9);
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.6);
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 999px;
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 32%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, var(--nav-bg), transparent);
+      border-bottom: 1px solid rgba(31,41,55,0.8);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #16a34a);
+      box-shadow: 0 0 16px rgba(34,197,94,0.85);
+    }
+
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.95rem;
+      color: var(--text-strong);
+    }
+
+    .nav-role {
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(75,85,99,0.9);
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(55,65,81,0.9);
+      background: rgba(15,23,42,0.9);
+      color: var(--text-strong);
+    }
+
+    .nav-links a.nav-primary {
+      border-color: rgba(34,197,94,0.3);
+      background: linear-gradient(to right, rgba(34,197,94,0.14), rgba(45,212,191,0.1));
+      color: var(--accent);
+      box-shadow: 0 0 32px rgba(34,197,94,0.25);
+    }
+
+    .main {
+      flex: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr);
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 1.7rem 1.6rem;
+      border: 1px solid rgba(31,41,55,0.95);
+      background:
+        radial-gradient(circle at top left, rgba(34,197,94,0.12), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(15,23,42,0.85), #020617);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(34,197,94,0.6);
+      background: rgba(15,23,42,0.75);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34,197,94,0.7);
+    }
+
+    .hero-title {
+      margin: 1.4rem 0 0.2rem;
+      font-size: clamp(1.9rem, 3.1vw, 2.4rem);
+      letter-spacing: 0.02em;
+      color: var(--text-strong);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.2rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #22c55e, #14b8a6);
+      color: #022c22;
+      font-weight: 600;
+      box-shadow: 0 18px 45px rgba(34,197,94,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 60px rgba(34,197,94,0.5);
+    }
+
+    .btn-outline {
+      border-color: rgba(55,65,81,0.95);
+      background: rgba(15,23,42,0.95);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15,23,42,1);
+      border-color: rgba(75,85,99,1);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.9);
+      color: var(--text-main);
+      border-color: rgba(31,41,55,0.9);
+    }
+
+    .secondary-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.4rem;
+      border: 1px solid var(--card-border);
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.94), #020617 64%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-top: 2.4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55,65,81,1);
+      background: rgba(15,23,42,0.9);
+      color: var(--text-muted);
+    }
+
+    .pill strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31,41,55,1);
+      padding: 0.9rem 1rem;
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.9), #020617);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .project-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55,65,81,1);
+      color: var(--text-muted);
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .project-meta span {
+      opacity: 0.9;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .project-list li {
+      margin-bottom: 0.15rem;
+    }
+
+    .project-links {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    .project-links a {
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55,65,81,1);
+      color: var(--text-muted);
+    }
+
+    .project-links a:hover {
+      border-color: rgba(148,163,184,1);
+      color: var(--text-main);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .exp-item {
+      padding: 0.75rem 0.2rem;
+      border-bottom: 1px solid rgba(31,41,55,0.9);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.7rem;
+    }
+
+    .exp-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .exp-org {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .exp-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .exp-bullets {
+      margin: 0.45rem 0 0.1rem;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(31,41,55,1);
+      padding: 1.2rem 1.3rem;
+      background: radial-gradient(circle at top left, rgba(34,197,94,0.09), #020617);
+      margin-top: 2.2rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-heading {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-strong);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .contact-item {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55,65,81,1);
+      background: rgba(15,23,42,0.95);
+      color: var(--text-muted);
+    }
+
+    .contact-item strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem 1.6rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      border-top: 1px solid rgba(15,23,42,1);
+      padding-top: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    footer span {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 840px) {
+      .nav-inner {
+        padding-inline: 1rem;
+      }
+      .nav-role {
+        display: none;
+      }
+      .layout {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero-card {
+        padding: 1.5rem 1.35rem;
+      }
+      .card {
+        padding: 1.25rem 1.2rem;
+      }
+      .main {
+        padding-inline: 1rem;
+      }
+      .section {
+        margin-top: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <div class="logo-dot"></div>
+          <div>
+            <div class="nav-name">Wadih El Atie</div>
+            <div class="nav-role">Back-End · .NET &amp; Web</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact" class="nav-primary">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="layout">
+        <!-- HERO / ABOUT CARD -->
+        <section class="hero-card" id="about">
+          <div class="hero-pill">
+            <div class="hero-dot"></div>
+            Banking &amp; fintech · open to backend roles
+          </div>
+
+          <h1 class="hero-title">Back-End Developer in banking &amp; fintech.</h1>
+
+          <p class="hero-subtitle">
+            I am an adaptable <strong>Back-End Developer</strong> with a BS in Computer Science and hands-on
+            experience in the <strong>banking and fintech</strong> sectors. I focus on designing and implementing
+            scalable, reliable systems and solving complex backend issues to ship efficient, high-quality solutions.
+          </p>
+
+          <div class="hero-meta">
+            <div class="chip">
+              <strong> Banking &amp; fintech experience</strong>
+            </div>
+            <div class="chip">
+              <strong>Rest API, Integrations</strong>
+            </div>
+            <div class="chip">
+              <strong>Deadlocks, Timeouts & Performance</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <!-- Put your CV PDF in the same repo with this exact name or update the link -->
+            <a href="https://drive.google.com/file/d/1WgVTzO_a5XYtVnEnjKvY5YO2B59fPUbb/view?usp=drive_link" class="btn btn-primary" target="_blank" rel="noreferrer">
+              Download CV (PDF)
+            </a>
+            <!-- TODO: replace with your GitHub profile URL -->
+            <a href="https://github.com/WadihEA" class="btn btn-outline" target="_blank" rel="noreferrer">
+              View GitHub
+            </a>
+            <!-- LinkedIn from your CV -->
+            <a href="https://www.linkedin.com/in/wadih-el-atie-700885229/" class="btn btn-ghost" target="_blank" rel="noreferrer">
+              LinkedIn profile
+            </a>
+          </div>
+        </section>
+
+        <!-- SIDEBAR: SKILLS / SNAPSHOT -->
+        <aside class="secondary-column">
+          <section class="card" id="skills">
+            <div class="card-title-row">
+              <div class="card-title">Skills Snapshot</div>
+            </div>
+            <div class="grid grid-2">
+              <div>
+                <div class="card-subtitle">Languages</div>
+                <div class="pill-group">
+                  <span class="pill">C# / .NET</span>
+                  <span class="pill">Java</span>
+                  <span class="pill">PHP</span>
+                  <span class="pill">C++</span>
+                  <span class="pill">JavaScript</span>
+                </div>
+              </div>
+              <div>
+                <div class="card-subtitle">Web &amp; Backend</div>
+                <div class="pill-group">
+                  <span class="pill">ASP.NET Core</span>
+                  <span class="pill">Node.js</span>
+                  <span class="pill">REST APIs</span>
+                  <span class="pill">HTML / CSS</span>
+                </div>
+              </div>
+              <div>
+                <div class="card-subtitle">Databases</div>
+                <div class="pill-group">
+                  <span class="pill">SQL (MySQL)</span>
+                  <span class="pill">MongoDB</span>
+                  <span class="pill">Queries &amp; joins</span>
+                </div>
+              </div>
+              <div>
+                <div class="card-subtitle">Tools &amp; Other</div>
+                <div class="pill-group">
+                  <span class="pill">Git</span>
+                  <span class="pill">Version control</span>
+                  <span class="pill">English · Arabic · French</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-title-row">
+              <div class="card-title">Focus Areas</div>
+            </div>
+            <ul class="project-list">
+              <li>Migrating and refactoring backend services (e.g., PHP → .NET).</li>
+              <li>Working with e-wallets and advanced financial features.</li>
+              <li>Handling API integrations with third-party financial institutions.</li>
+              <li>Investigating and resolving deadlocks, timeouts, and integration issues.</li>
+              <li>Building full-stack web applications for real-world use cases.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <!-- PROJECTS -->
+      <section class="section" id="projects">
+        <div class="section-header">
+          <div class="section-title">Projects</div>
+        </div>
+
+        <div class="grid">
+          <!-- PROJECT 1: ARKAM / E-WALLET -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-name">E-Wallet Features &amp; API Migration</div>
+              <div class="project-tag">Professional · Arkam Banking</div>
+            </div>
+            <div class="project-meta">
+              <span>.NET · PHP · REST APIs · Banking &amp; fintech</span>
+            </div>
+            <p class="project-desc">
+              Ongoing backend work on an e-wallet platform in the banking/fintech sector, including adding new financial
+              features and migrating a legacy API from PHP to .NET to improve performance, scalability, and maintainability.
+            </p>
+            <ul class="project-list">
+              <li>Collaborated with third-party financial institutions to integrate advanced features into the e-wallet.</li>
+              <li>Migrated a core API from PHP to .NET, focusing on cleaner structure and better long-term maintainability.</li>
+              <li>Diagnosed and resolved backend issues such as deadlocks, timeouts, and integration errors in API flows.</li>
+            </ul>
+            
+          </article>
+
+          <!-- PROJECT 2: UBER CLONE -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-name">Uber Clone – Student Ride Sharing</div>
+              <div class="project-tag">University · Full-Stack</div>
+            </div>
+            <div class="project-meta">
+              <span>Full-stack web app · Ridesharing for students</span>
+            </div>
+            <p class="project-desc">
+              A full-stack web application built as a university project, allowing students to share rides on campus
+              in an Uber-like experience tailored to their needs.
+            </p>
+            <ul class="project-list">
+              <li>Implemented core flows such as ride creation, matching riders with drivers, and viewing active rides.</li>
+              <li>Built the UI for students to request and offer rides using standard web technologies (JavaScript, HTML/CSS).</li>
+              <li>Designed and connected the backend to store users, rides, and basic trip information in a database.</li>
+            </ul>
+          </article>
+
+          <!-- PROJECT 3: POLYGON RECOGNITION -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-name">Polygon Recognition System</div>
+              <div class="project-tag">University · Team Lead</div>
+            </div>
+            <div class="project-meta">
+              <span>Algorithms · OOP · Team leadership</span>
+            </div>
+            <p class="project-desc">
+              Final university project where I led a small team to design and implement a polygon recognition system,
+              from planning through development and testing.
+            </p>
+            <ul class="project-list">
+              <li>Acted as team leader, handling task distribution and coordination among peers.</li>
+              <li>Designed the workflow according to an SDLC-style process from requirements to testing.</li>
+              <li>Reviewed, tested, and debugged code to fix logical and technical errors before delivery.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/WadihEA/ADS" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE + EDUCATION -->
+      <section class="section" id="experience">
+        <div class="section-header">
+          <div class="section-title">Experience</div>
+        </div>
+
+        <div class="card">
+          <!-- ARKAM BANKING -->
+          <div class="exp-item">
+            <div class="exp-row">
+              <div>
+                <div class="exp-title">Junior Back-End Developer</div>
+                <div class="exp-org">Arkam Banking · Beirut, Lebanon</div>
+              </div>
+              <div class="exp-meta">Mar 2024 – Present</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Collaborate with third-party financial institutions to implement advanced features in an e-wallet platform.</li>
+              <li>Migrate existing APIs from PHP to .NET, improving performance, scalability, and maintainability.</li>
+              <li>Gain hands-on experience resolving backend issues including deadlocks, timeouts, and API integration problems.</li>
+            </ul>
+          </div>
+
+          <!-- JOBDIVA -->
+          <div class="exp-item">
+            <div class="exp-row">
+              <div>
+                <div class="exp-title">Web Developer Intern</div>
+                <div class="exp-org">JobDiva · Koura, Lebanon</div>
+              </div>
+              <div class="exp-meta">Jun 2022 – Aug 2022</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Worked on the redesign of JobDiva’s website as part of a development team.</li>
+              <li>Improved teamwork and communication skills in a professional environment.</li>
+              <li>Applied version control best practices using Git throughout the project.</li>
+            </ul>
+          </div>
+
+          <!-- EDUCATION & HIGHLIGHTS -->
+          <div style="margin-top:0.8rem;">
+            <div class="card-subtitle">Education &amp; Highlights</div>
+            <ul class="project-list">
+              <li>Bachelor’s degree in Computer Science, University of Balamand (2020–2023).</li>
+              <li>General Diploma (LS), Collège Notre Dame Du Balamand (2006–2020).</li>
+              <li>Strong academic performance: ~87/100 at university, 17.5/20 at school.</li>
+              <li>Scout team leader, volleyball player, and regular gym training, demonstrating leadership and discipline.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="contact-card">
+          <div>
+            <div class="contact-heading">Let’s talk.</div>
+            <p class="contact-text">
+              I am interested in backend roles where I can work with .NET, web technologies, and databases, especially in banking and fintech contexts.
+              I am based in Lebanon and open to local, international, and remote opportunities.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-item"><strong>Phone:</strong> +961 70 334 364</div>
+            <div class="contact-item"><strong>Email:</strong> wadihatieh9@gmail.com</div>
+            <div class="contact-item"><strong>Location:</strong> Lebanon · open to relocation</div>
+            <div class="contact-item"><strong>GitHub:</strong> https://github.com/WadihEA</div>
+            <div class="contact-item"><strong>LinkedIn:</strong> linkedin.com/in/wadih-el-atie-700885229</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> · Wadih El Atie</span>
+      <span>Back-End Developer · Banking &amp; fintech</span>
+    </footer>
+  </div>
+
+  <script>
+    // keep the year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
